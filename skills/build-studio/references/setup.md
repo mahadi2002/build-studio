@@ -78,6 +78,7 @@ Each is offered only when its row in section 8 applies, with its own yes (sectio
 | `auth0` | only for projects that use Auth0 |
 | `brightdata-plugin` | paid scraping service |
 | `academic-work` | the owner's private plugin |
+| `archify` | on request only (tt-a1i/archify @3dccf81688933b5a019b2487c806ccf2c54e840b, Apache-2.0 or MIT; `-s archify`, not `archify-pr`): runs Node and headless Chrome on every use and a background update check to tt-a1i.github.io (set ARCHIFY_UPDATE_CHECK_DISABLED=1 and ARCHIFY_UPDATE_NOTICE_DISABLED=1 first); its default mode offers explainer pages, and its update notice points to remote instructions to ignore |
 | `vibe-wise` | learning mode (you design, Claude explains and writes); install with `/plugin install vibe-wise@anthropic-plugin-directory` when you want it; its session hook needs Python 3 |
 | superpowers, gstack, code-simplifier and code-review plugins | rejected: session hooks that override this skill's routing, global settings edits, unpinned clones, reviewers pinned to other models, or duplicates of build-studio's own rules |
 | `xmemo`, `linkedin-skills` | optional plugins from the owner's own setup, used only when already installed |

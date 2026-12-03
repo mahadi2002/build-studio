@@ -56,7 +56,7 @@ Each step names its output. A small task skips steps it doesn't need; say which 
 
 **3.2 PRD.** Output PRD.md (`templates/prd.md`): user stories with acceptance criteria, non-goals, MVP vs later, success metrics, and likely-to-break inputs (empty, duplicate submit, very long or non-English text, slow network, expired session, wrong role). Then **G1**.
 
-**3.3 Architecture.** Output ARCHITECTURE.md (`templates/architecture.md`) and ESSENTIALS.md (`templates/essentials.md`: stack, data models, modules, boundaries; outline only, under 40 lines, the file every prompt and build agent reads). ARCHITECTURE.md holds: one diagram (ASCII or Mermaid) of components and data flow; data model with ownership, indexes and retention; API contract (method, path, request, response, errors, auth, role); an ADR per real choice (`templates/adr.md`); a short STRIDE threat model (`templates/threat-model.md`); monthly cost at expected and 10x usage; what breaks first as usage grows.
+**3.3 Architecture.** Output ARCHITECTURE.md (`templates/architecture.md`) and ESSENTIALS.md (`templates/essentials.md`: stack, data models, modules, boundaries; outline only, under 40 lines, the file every prompt and build agent reads). ARCHITECTURE.md holds: one diagram (ASCII or Mermaid) of components and data flow, in the file (an HTML or SVG render may sit beside it, never instead of it); data model with ownership, indexes and retention; API contract (method, path, request, response, errors, auth, role); an ADR per real choice (`templates/adr.md`); a short STRIDE threat model (`templates/threat-model.md`); monthly cost at expected and 10x usage; what breaks first as usage grows.
 
 **3.4 Stack selection.** Section 4. Then the **plan critique**: a fresh Opus agent that did not write them reads PRD.md, ARCHITECTURE.md and ESSENTIALS.md and answers: what is wrong with this plan, what breaks, what is overkill, what did we miss. Apply every answer that holds to all three files (and a change-log line in the playbook); record the answers and the rejected ones, with reasons, in ARCHITECTURE.md. Then **G2**, together with 3.3; PRD changes from the critique are shown there for re-approval. No feature code before G2.
 
@@ -218,6 +218,7 @@ One template: [`_template.md`](references/roles/_template.md). Global rules live
 | Error tracking, analytics | `vinktar:setup` | adding monitoring to a live app |
 | Current library docs | `context7` | a library, version or config question (rules 1.6, 4.4); the query names the library and a generic question, never code, keys or project names |
 | Learn a stack while building | `vibe-wise:learn` | only when I ask for learning mode; I design, you explain and write |
+| Explorable diagram (offline HTML) or README SVG | `archify`, on request (setup.md, Never installed automatically) | I ask for an interactive diagram or a repo visual; ARCHITECTURE.md keeps its Mermaid; tell it "explainer: on-demand" and never let it edit CLAUDE.md |
 | Claude API in the app | `claude-api` | any Claude model call |
 | Cut input tokens of the app's own LLM calls | headroom-ai compress(), per project (Python, exact version pinned, HEADROOM_OFFLINE=1) | an app's LLM feature nears a free-tier token limit; never its proxy, hooks or memory, never around Claude Code |
 | MCP server | `anthropic-skills:mcp-builder` | building an MCP server |

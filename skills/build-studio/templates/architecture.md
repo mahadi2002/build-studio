@@ -12,7 +12,7 @@ Playbook: PLAYBOOK.md · PRD: PRD.md · Short version: ESSENTIALS.md
 | Hosting | | | |
 
 ## Components and data flow
-<ASCII or Mermaid diagram: components, who calls whom, where data is stored.>
+<ASCII or Mermaid diagram: components, who calls whom, where data is stored. A rendered HTML or SVG copy, if any, is linked here and never replaces this block.>
 
 ## Data models
 ### <Entity>

@@ -2,6 +2,12 @@
 
 All notable changes to this skill. Versions follow [SemVer](https://semver.org/); the version in `.claude-plugin/plugin.json` matches the newest entry here.
 
+## [4.11.0] - 2026-12-03
+### Added
+- archify (tt-a1i/archify, Apache-2.0 or MIT) as an on-request route for an explorable offline HTML diagram or a README SVG. Not auto-installed: it runs Node and headless Chrome on every use and a background update check; setup.md gives the two variables that turn the check and its in-page notice off. Its default "offer an explainer" mode is switched to on-demand, and it never edits CLAUDE.md.
+### Changed
+- 3.3 and the architecture template: the ASCII or Mermaid diagram stays in ARCHITECTURE.md; an HTML or SVG render may sit beside it, never instead of it.
+
 ## [4.10.0] - 2026-12-03
 ### Added
 - Context7 (claude-plugins-official, MIT upstream) in the first-run plugin list and as the route for current library docs (rules 1.6, 4.4). Queries name the library and a generic question only, never code, keys or project names. The skill gap check now counts a hosted MCP listed in setup.md as pinned by its marketplace commit.

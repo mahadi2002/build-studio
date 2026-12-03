@@ -7,9 +7,9 @@ Full, unchanged copies of trusted third-party skills (MIT; see [LICENSES.md](LIC
 | Need | Load | Notes |
 |---|---|---|
 | Any code you write, change, review or choose a library for | [ponytail/ponytail.md](ponytail/ponytail.md) | Always-on at level **full**; it is the long form of rule 1.2. "lite"/"ultra" only when I ask |
-| Over-engineering review of a diff | [ponytail-review/ponytail-review.md](ponytail-review/ponytail-review.md) | Part of code review (6.3), after correctness and security |
-| Over-engineering audit of a whole repo | [ponytail-audit/ponytail-audit.md](ponytail-audit/ponytail-audit.md) | Planning a cleanup (tech-lead role) |
-| List deliberate shortcuts (`ponytail:` comments) | [ponytail-debt/ponytail-debt.md](ponytail-debt/ponytail-debt.md) | Before a release or a tech-debt pass |
+| Code review of a change: correct, safe, holds under load, tested, fast, lean | [ponytail-review/ponytail-review.md](ponytail-review/ponytail-review.md) | The long form of code review (6.3); every finding needs a concrete failing case |
+| Quality audit of a whole repo (bugs, security, load, tests, bloat) | [ponytail-audit/ponytail-audit.md](ponytail-audit/ponytail-audit.md) | Inheriting a repo or planning a cleanup (tech-lead role) |
+| List deliberate shortcuts (`shortcut:` comments, older `ponytail:`) | [ponytail-debt/ponytail-debt.md](ponytail-debt/ponytail-debt.md) | Before a release or a tech-debt pass |
 | What ponytail saves, its commands | [ponytail-gain/ponytail-gain.md](ponytail-gain/ponytail-gain.md), [ponytail-help/ponytail-help.md](ponytail-help/ponytail-help.md) | Only when I ask |
 | Landing page, portfolio, marketing page, redesign: design direction and anti-template rules | [design-taste-frontend/design-taste-frontend.md](design-taste-frontend/design-taste-frontend.md) | Pairs with the frontend role's token plan |
 | UI polish, component feel, review of a UI | [emil-design-eng/emil-design-eng.md](emil-design-eng/emil-design-eng.md) | Its review format applies to UI reviews |

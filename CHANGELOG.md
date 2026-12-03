@@ -2,6 +2,13 @@
 
 All notable changes to this skill. Versions follow [SemVer](https://semver.org/); the version in `.claude-plugin/plugin.json` matches the newest entry here.
 
+## [4.6.0] - 2026-12-03
+### Changed
+- Bundled ponytail updated to **Ponytail 5** (v5.3.3, commit ebd8654): scope listed before writing, one small test for non-trivial logic, every code reply ends with what was skipped. `ponytail-review` is now a full ranked review (correct, safe, holds under load, tested, fast, lean) and the long form of 6.3; `ponytail-audit` is a whole-repo quality audit.
+- Rule 1.2: shortcuts are marked `shortcut: <limit>, <when to upgrade>` (was `ponytail:`; old markers are still found by ponytail-debt).
+- Rule 1.9: agent reports are terse (`path:line` ranges, the check's output, open problems), so the reviewing model's context lasts. Idea from caveman's cavecrew agents.
+- Section 9: the finish report leads with what now works, names the stage, numbers my steps, gives time in minutes or hours, caps lists at 5 and ends with one next step. Rules adapted from i-have-adhd (MIT).
+
 ## [4.5.0] - 2026-12-03
 ### Added
 - Routes for design work (section 8): `hallmark` for new pages, `unslop` for existing screens and dashboards that look generated, Astryx as a per-project React 19 design system chosen at G2, 21st.dev for component ideas (copied code read in full and license-checked; the MCP needs a key, so G3), and `hairline-create` / `hairline-adopt` for interactive line figures of the product's own object.

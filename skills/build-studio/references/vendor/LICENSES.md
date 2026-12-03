@@ -5,7 +5,8 @@ The files in this folder are copied unchanged from the projects below (only each
 ## DietrichGebert/ponytail
 
 Source: https://github.com/DietrichGebert/ponytail  
-Folders: ponytail, ponytail-review, ponytail-audit, ponytail-debt, ponytail-gain, ponytail-help
+Folders: ponytail, ponytail-review, ponytail-audit, ponytail-debt, ponytail-gain, ponytail-help  
+Version: Ponytail 5 (v5.3.3), commit ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10
 
 ```text
 MIT License

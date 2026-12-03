@@ -2,6 +2,10 @@
 
 All notable changes to this skill. Versions follow [SemVer](https://semver.org/); the version in `.claude-plugin/plugin.json` matches the newest entry here.
 
+## [4.11.1] - 2026-12-03
+### Fixed
+- `scripts/setup.sh --yes` installed only the first skill and then reported done: `npx` read the rest of the list from the loop's input. Each command now gets empty input. The PowerShell script was not affected. If an earlier run marked setup as done, delete `~/.claude/build-studio/setup.json` and run it again.
+
 ## [4.11.0] - 2026-12-03
 ### Added
 - archify (tt-a1i/archify, Apache-2.0 or MIT) as an on-request route for an explorable offline HTML diagram or a README SVG. Not auto-installed: it runs Node and headless Chrome on every use and a background update check; setup.md gives the two variables that turn the check and its in-page notice off. Its default "offer an explainer" mode is switched to on-demand, and it never edits CLAUDE.md.

@@ -31,7 +31,7 @@ case "${1:-}" in
 esac
 RUN=0; [ "${1:-}" = "--yes" ] && RUN=1
 
-run() { echo "+ $*"; [ "$RUN" = 1 ] || return 0; "$@" || { echo "FAILED: $*"; fails=$((fails+1)); }; }
+run() { echo "+ $*"; [ "$RUN" = 1 ] || return 0; "$@" < /dev/null || { echo "FAILED: $*"; fails=$((fails+1)); }; }
 fails=0
 
 command -v npx >/dev/null || { echo "npx not found: install Node.js LTS first"; exit 1; }

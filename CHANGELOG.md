@@ -2,6 +2,10 @@
 
 All notable changes to this skill. Versions follow [SemVer](https://semver.org/); the version in `.claude-plugin/plugin.json` matches the newest entry here.
 
+## [4.12.1] - 2026-12-04
+### Fixed
+- `LICENSE` is back to the Apache License 2.0 text. The repository stays Apache-2.0, matching `plugin.json`, `NOTICE`, the README and `vendor/LICENSES.md`, which points to it for the bundled Apache-2.0 skill.
+
 ## [4.12.0] - 2026-12-04
 ### Added
 - `references/performance.md`: a 32-item speed checklist so built apps don't feel slow. Tier A applies to every app: skeleton screens, request deduplication, debounced search, pagination, WebP/AVIF and lazy images, Brotli/gzip, browser caching, CDN, timeouts, parallel requests, selected columns, N+1, indexes, pooling, code splitting, late third-party scripts, self-hosted fonts, re-renders, unused dependencies, slow-phone tests and real-user metrics. Tier B items each name the measured need that justifies them: optimistic UI, streamed AI answers, job queues, virtualized lists, SSR/SSG, Redis caching, region placement, OpenTelemetry tracing, load balancing and a CI speed budget. Free defaults throughout.

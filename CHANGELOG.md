@@ -2,6 +2,10 @@
 
 All notable changes to this skill. Versions follow [SemVer](https://semver.org/); the version in `.claude-plugin/plugin.json` matches the newest entry here.
 
+## [4.13.0] - 2026-12-04
+### Added
+- `obscura` route (h4ckf0r0day/obscura v0.2.8, Apache-2.0), on request only: a free headless browser, also an MCP server, for fast fetches of public pages, seed data from sites that allow it, and apps that fetch pages. Always with `--obey-robots`; never the stealth build or `--stealth`, `--allow-private-network` or a non-loopback host. Not for UI checks (its own engine, not Chrome) or signed-in sites. setup.md lists the pin, the checksum step, the MCP command and the security-review findings.
+
 ## [4.12.1] - 2026-12-04
 ### Fixed
 - `LICENSE` is back to the Apache License 2.0 text. The repository stays Apache-2.0, matching `plugin.json`, `NOTICE`, the README and `vendor/LICENSES.md`, which points to it for the bundled Apache-2.0 skill.

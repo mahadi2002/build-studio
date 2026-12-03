@@ -231,6 +231,7 @@ One template: [`_template.md`](references/roles/_template.md). Global rules live
 | Preset theme | `anthropic-skills:theme-factory` | only when I want a ready theme |
 | Figma link to code | `figma:figma-design-to-code` | a Figma URL is given |
 | Auth0 | `auth0:auth0` | only if the project uses Auth0 |
+| Fetch or scrape public pages | `obscura`, on request (setup.md, Never installed automatically) | reading a public page fast, seed data from sites that allow it, an app that fetches pages; with `--obey-robots`, never `--stealth`, `--allow-private-network` or a non-loopback `--host`; not for UI checks (its own engine, not Chrome) or signed-in sites |
 | Scrape seed data | `brightdata-plugin:scrape` | bulk or protected pages |
 | Replace or remove a feature, API or library | `deprecation-and-migration` | a live app has users of the old path; the database role wins on schema changes |
 | Find a skill for a gap | `find-skills` | a skill gap (below) or just-in-time deepening |

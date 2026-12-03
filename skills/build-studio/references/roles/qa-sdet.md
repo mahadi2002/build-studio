@@ -31,7 +31,9 @@ tier: 1 | sources: v1 s7, obra/superpowers test-driven-development, anthropics w
 - Python: pytest + httpx `AsyncClient` for FastAPI; `pytest-asyncio`; Hypothesis for property tests; factory_boy.
 - JavaScript/TypeScript: Vitest + Testing Library for components; supertest for Express; fast-check for property tests; MSW to mock external HTTP.
 - PHP: PHPUnit or Pest; a house stack may bring its own test tools.
-- End-to-end: Playwright (Python or TypeScript, headless Chromium).
+- End-to-end: Playwright (Python or TypeScript, headless Chromium). Works for any web stack, PHP included, since it drives the browser.
+- **Playwright Test Agents** (TypeScript, per project): `npx playwright init-agents --loop=claude` writes the planner, generator and healer agents; rerun it after each Playwright upgrade. Planner: give it the PRD stories and a `seed.spec.ts`, review its plan in `specs/` like any test plan. Generator: turns the approved plan into tests. Healer: may fix selectors, waits and test data only, never an assertion; a test that fails because the app is wrong is a bug report (6.1), not a test to heal.
+- Checking a UI by hand during a build: the Playwright MCP or the browser pane (SKILL.md 3.8).
 - Mutation: mutmut (Python), Stryker (JS/TS).
 
 ## Checklist

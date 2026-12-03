@@ -2,6 +2,11 @@
 
 All notable changes to this skill. Versions follow [SemVer](https://semver.org/); the version in `.claude-plugin/plugin.json` matches the newest entry here.
 
+## [4.7.0] - 2026-12-03
+### Added
+- Playwright Test Agents (microsoft/playwright, Apache-2.0) in the qa-sdet role and the routes: set up per project with `npx playwright init-agents --loop=claude`. The planner writes a test plan from the PRD and a seed test, the generator writes the tests, and the healer may fix selectors, waits and test data but never an assertion; a test that fails because the app is wrong is a bug report.
+- qa-sdet: Playwright works for any web stack, PHP included; the Playwright MCP or browser pane for checking a UI by hand.
+
 ## [4.6.0] - 2026-12-03
 ### Changed
 - Bundled ponytail updated to **Ponytail 5** (v5.3.3, commit ebd8654): scope listed before writing, one small test for non-trivial logic, every code reply ends with what was skipped. `ponytail-review` is now a full ranked review (correct, safe, holds under load, tested, fast, lean) and the long form of 6.3; `ponytail-audit` is a whole-repo quality audit.

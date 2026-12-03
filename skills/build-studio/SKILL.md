@@ -201,6 +201,7 @@ One template: [`_template.md`](references/roles/_template.md). Global rules live
 | Architecture review, ADR help | `engineering:architecture` | G2 on a larger design |
 | System design | `engineering:system-design` | scaling, queues, caching decisions |
 | Test strategy | `engineering:testing-strategy` | new project test plan |
+| End-to-end tests | Playwright Test Agents, per project (npx playwright init-agents --loop=claude) | e2e coverage from the PRD; healer never changes an assertion (qa-sdet role) |
 | Incident | `engineering:incident-response` | production is broken |
 | Deploy checklist | `engineering:deploy-checklist` | first production deploy of a project |
 | Tech debt | `engineering:tech-debt` | planning a cleanup |

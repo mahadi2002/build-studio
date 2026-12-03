@@ -1,6 +1,6 @@
 # Third-party licenses
 
-The files in this folder are copied unchanged from the projects below (only each `SKILL.md` was renamed after its skill). Each project is under the MIT License, reproduced here as its terms require.
+The files in this folder are copied unchanged from the projects below (only each `SKILL.md` was renamed after its skill). Each project is under the MIT License or the Apache License 2.0, reproduced or referenced here as its terms require.
 
 ## DietrichGebert/ponytail
 
@@ -119,3 +119,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## anthropics/claude-plugins-official
+
+Source: https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-code-setup (commit pinned in [setup.md](../setup.md))  
+Folders: claude-automation-recommender
+
+Licensed under the Apache License, Version 2.0. The full license text is the same as this repository's [LICENSE](../../../../LICENSE) (also at http://www.apache.org/licenses/LICENSE-2.0). The files are unchanged; only `SKILL.md` was renamed to `claude-automation-recommender.md`.

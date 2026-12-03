@@ -49,6 +49,8 @@ tier: 1 | sources: OWASP Top 10 for LLM Applications 2025, anthropics skills (cl
 - Frameworks: plain SDK calls first; LangChain or LlamaIndex only if they remove real work.
 - Evals: a pytest or Vitest file over a JSONL golden set; promptfoo when comparing models.
 - MCP server: `anthropic-skills:mcp-builder`.
+- Multi-provider free-tier gateway (OmniRoute, LiteLLM): only for the app's own server-side calls, decided at G2 with each upstream's terms and data use recorded. Bind 127.0.0.1, require an API key, never connect a Claude subscription or OAuth token, never point Claude Code (`ANTHROPIC_BASE_URL`) at it. One direct free provider first.
+- Token cut for large tool output or logs in the app's own calls: headroom-ai's `compress()` as a pinned Python dependency (SKILL.md section 8 route).
 
 ## Checklist
 - [ ] Provider terms and limits recorded at G2; paid keys approved at G3

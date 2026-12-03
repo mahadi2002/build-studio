@@ -1,0 +1,68 @@
+name: update-check
+
+# Weekly: compare every pinned skill and bundled guide (skills/build-studio/references/setup.md)
+# with upstream. When something changed, open a pull request with the new pins, the refreshed
+# copies, compare links and the install scan. Nothing is merged automatically.
+# Needs: Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"   # Mondays 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Skip if an update PR is already open
+        id: open
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh pr list --state open --search "head:upstream-updates/" --json number --jq length)
+          echo "count=$n" >> "$GITHUB_OUTPUT"
+          [ "$n" = 0 ] || echo "An upstream-updates PR is still open; review it first."
+      - name: Compare with upstream
+        if: steps.open.outputs.count == '0'
+        id: cmp
+        run: |
+          set +e
+          bash scripts/check-updates.sh --apply > "$RUNNER_TEMP/report.md"
+          code=$?
+          set -e
+          cat "$RUNNER_TEMP/report.md"
+          [ "$code" = 0 ] || [ "$code" = 10 ] || exit "$code"
+          echo "changed=$([ "$code" = 10 ] && echo yes || echo no)" >> "$GITHUB_OUTPUT"
+      - name: Lint the refreshed tree
+        if: steps.cmp.outputs.changed == 'yes'
+        env:
+          LINT_SKIP_ROUTES: "1"
+        run: |
+          { echo; echo '## Lint'; echo '```'; bash skills/build-studio/scripts/lint.sh 2>&1 | tail -15 || true; echo '```'; } >> "$RUNNER_TEMP/report.md"
+      - name: Open a pull request
+        if: steps.cmp.outputs.changed == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet && { echo "Only notes, no file changes"; cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+          branch="upstream-updates/$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -qam "chore: upstream skill updates $(date -u +%Y-%m-%d)"
+          git push -q origin "$branch"
+          {
+            cat "$RUNNER_TEMP/report.md"
+            echo
+            echo 'Before merging: read each compare link, check the scan lines, and if a pinned install skill changed, read its new files (SKILL.md section 8, skill gap check step 4). Merging then needs a version bump and CHANGELOG entry in a follow-up commit, as for any release.'
+          } > "$RUNNER_TEMP/body.md"
+          gh pr create --head "$branch" --base main --title "Upstream skill updates $(date -u +%Y-%m-%d)" --body-file "$RUNNER_TEMP/body.md"

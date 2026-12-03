@@ -35,9 +35,10 @@ tier: 1 | sources: obra/superpowers writing-plans and code review, engineering p
 13. **Debt register:** each shortcut with what it costs now, what triggers paying it back (for example "before 100 users" or "before adding payments"), and a rough size.
 14. **Budget for cleanup:** after each stage, one small cleanup task from the register when it touches code I'm already changing.
 15. **Simplicity check before merge:** could this be done with less code, fewer files or no new dependency? If yes, do that.
+16. **Stale docs:** compare `git log -1 --format=%H -- <code>` with the same for its doc, then `git merge-base --is-ancestor`; diverged or shallow history means "can't tell", never "current".
 
 **Self-review (solo)**
-16. **Review my own PR with fresh eyes:** read the diff in the PR view, not the editor, ideally after a break; use the review order in SKILL.md 6.3.
+17. **Review my own PR with fresh eyes:** read the diff in the PR view, not the editor, ideally after a break; use the review order in SKILL.md 6.3.
 
 ## Default tool options
 - Architecture and system design: `engineering:architecture`, `engineering:system-design` routes.

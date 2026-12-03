@@ -2,6 +2,24 @@
 
 All notable changes to this skill. Versions follow [SemVer](https://semver.org/); the version in `.claude-plugin/plugin.json` matches the newest entry here.
 
+## [4.9.0] - 2026-12-03
+### Added
+- **First run** (SKILL.md, after the owner profile): `references/setup.md` lists every skill and plugin the routes use, pinned to a full commit, with license and any paid key. On first use it is shown once; one yes installs it all for Claude Code and Codex through `scripts/setup.sh` / `setup.ps1` (`npx skills@1.10.0 add <repo>@<sha>`, telemetry off; plugins through `claude plugin`, or the `/plugin` commands to type). The answer is saved in `~/.claude/build-studio/setup.json` and asked again only when the list changes. Paid, hook-registering, unlicensed or private routes are listed under "Never installed automatically".
+- **Weekly update check**: `.github/workflows/update-check.yml` runs `scripts/check-updates.sh`, which compares each pin and bundled guide with upstream, refreshes only the files already bundled, runs the install scan on what changed and opens a pull request with compare links. Nothing merges automatically.
+- **Four project files before code** (3.0, 3.2-3.4): PLAYBOOK.md, PRD.md, ARCHITECTURE.md (new `templates/architecture.md`) and ESSENTIALS.md (new `templates/essentials.md`, an outline under 40 lines that every prompt and build agent reads). Before G2 a fresh Opus agent critiques the plan: what is wrong, what breaks, what is overkill, what did we miss; answers that hold update all three files.
+- Bundled `claude-automation-recommender` (anthropics/claude-plugins-official, Apache-2.0, unchanged) for choosing a repo's hooks, MCP servers, subagents and plugins, with build-studio's overrides in the vendor index.
+- Routes: headroom-ai's `compress()` per project for an app's own LLM token limits (never its proxy or hooks); `deprecation-and-migration` (addyosmani/agent-skills, MIT) for replacing or removing a feature, API or library.
+- ai-llm role: a multi-provider gateway (OmniRoute, LiteLLM) only for the app's own calls, bound to 127.0.0.1 with a key, never with a Claude subscription token, never under Claude Code.
+- Section 10: a pitfall remembered twice becomes a skill lesson (idea from rebelytics/one-skill-to-rule-them-all, CC BY 4.0).
+- Ideas from addyosmani/agent-skills: 6.3 flags an easier bar in builder diffs (skipped tests, removed assertions, new suppressions); reviewers get the diff and the check, not the author's reasoning; the end-of-stage playbook update records uncommitted files, check results and pending gates, and a new session starts from it; tech-lead rule 16 checks for stale docs with git history.
+### Changed
+- Bundled emil guides refreshed to upstream f2a50de. design-taste-frontend stays frozen at eaf4067: upstream became a script-driven skill.
+- Install scan also flags faked billing or client headers.
+- Lint: every route must be in setup.md with a full commit pin, every vendor folder listed; the "route installed on this machine" check is now a warning; broken links inside bundled third-party text are warnings.
+- PRD template points to the playbook and essentials (the idea brief was merged in 4.4).
+### Rejected
+- claude-mem (9 hooks logging every tool call, analytics on by default, edits settings), headroom's proxy and hooks (rewrite `ANTHROPIC_BASE_URL`, telemetry on by default), OmniRoute for Claude Code (fakes Claude Code billing headers on subscription tokens, open LAN bind by default), task-observer as an install (loads every session, logs every turn).
+
 ## [4.8.0] - 2026-12-03
 Ideas from affaan-m/ECC (MIT, v2.2.3); the ECC plugin itself is not recommended (its default hooks block first edits, reformat files at stop and log every tool call).
 ### Added

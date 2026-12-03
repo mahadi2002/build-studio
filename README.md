@@ -21,6 +21,11 @@ Go to **Plugins → Add → Add marketplace → Add from a repository**, enter `
 
 No marketplace option? Download `build-studio.skill` from the [latest release](https://github.com/mahadi2002/build-studio/releases/latest) and upload it under Plugins; uploads don't update themselves.
 
+### First run: the companion skills
+On first use the skill shows the pinned list in [`references/setup.md`](skills/build-studio/references/setup.md) (the skills and plugins its routes use, each with its commit, license and any paid key) and asks once whether to install them for Claude Code and Codex. Say no and it carries on; it asks again only when a new version changes the list. To do it yourself: `bash skills/build-studio/scripts/setup.sh` prints the commands, `--yes` runs them (PowerShell: `setup.ps1`, `-Yes`). Proxies, logging hooks and paid services are never on the list.
+
+A weekly GitHub Action (`update-check`) compares every pin and bundled guide with upstream and opens a pull request with compare links and an install scan; nothing changes until that pull request is reviewed and merged. To let it open pull requests, enable **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**.
+
 ## Make it yours: the owner profile
 The skill reads an optional private profile with your live apps, paid hosting, domain, familiar stacks and any "house stack" (a fixed stack and workflow for a family of projects, usually with its own skill).
 

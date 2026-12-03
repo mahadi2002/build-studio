@@ -58,12 +58,12 @@ while IFS=: read -r file _ match; do
   if [ "$ALLOW_MISSING_ROLES" = 1 ] && [[ "$t" == *roles/*.md ]]; then
     warn "pending role file: $rel -> $t"
   else
-    fail "broken link: $rel -> $t"
+    case "$rel" in references/vendor/*) warn "link in bundled third-party text: $rel -> $t" ;; *) fail "broken link: $rel -> $t" ;; esac
   fi
 done < <(grep -rnoE '\]\([^) ]+\)' --include='*.md' "$ROOT")
 
 # 4b. Backticked skill-relative paths in SKILL.md exist (templates/x.md, references/..., scripts/...)
-for p in $(grep -oE '`(templates|references|scripts)/[^`]+`' "$SKILL" | tr -d '`' | sort -u); do
+for p in $(grep -oE '`(templates|references|scripts)/[^` ]+' "$SKILL" | tr -d '`' | sort -u); do
   [ -e "$ROOT/$p" ] && continue
   [ "$p" = "references/owner-profile.md" ] && continue   # private, optional by design
   if [ "$ALLOW_MISSING_ROLES" = 1 ] && [[ "$p" == references/roles/*.md ]]; then warn "pending role file: SKILL.md -> $p"
@@ -89,9 +89,29 @@ routes=$(awk '/^## .*Routes/{f=1;next} /^## /{f=0} f && /^\|/' "$SKILL" | awk -F
 if [ "${LINT_SKIP_ROUTES:-0}" = 1 ]; then
   echo "info  route install check skipped (LINT_SKIP_ROUTES=1)"
 else
-  for r in $routes; do grep -qxF "$r" "$known" || fail "route skill not installed: $r"; done
+  for r in $routes; do grep -qxF "$r" "$known" || warn "route skill not installed on this machine: $r"; done
 fi
 rm -f "$known"
+
+# 5b. Every routed skill is accounted for in references/setup.md (install, plugin, built in or never),
+#     and every pin there is a full 40-character commit; every vendor folder is listed as bundled or frozen.
+SETUP_MD="$ROOT/references/setup.md"
+if [ ! -f "$SETUP_MD" ]; then fail "references/setup.md missing"; else
+  listed="$(grep -oE '`[^`]+`' "$SETUP_MD" | tr -d '`' | sort -u)"
+  role_routes="$(grep -ohE '`[a-z0-9-]+:[a-z0-9-]+`' "$ROOT"/references/roles/*.md | tr -d '`')"
+  for r in $routes $role_routes; do
+    key="${r%%:*}"
+    grep -qxF "$key" <<<"$listed" || fail "route not in references/setup.md: $r (add it under Install, Plugins, Built in or Never)"
+  done
+  while IFS= read -r row; do
+    pin="$(awk -F'|' '{gsub(/ /,"",$4); print $4}' <<<"$row")"
+    [[ "$pin" =~ ^[0-9a-f]{40}$ ]] || fail "setup.md pin is not a full commit: $row"
+  done < <(awk '/^## (Install|Bundled|Frozen)$/{f=1;n=0;next} /^## /{f=0} f && /^\|/{n++; if(n>2) print}' "$SETUP_MD")
+  for d in "$ROOT"/references/vendor/*/; do
+    v="$(basename "$d")"
+    grep -qE "^\| $v \|" "$SETUP_MD" || fail "vendor/$v is not listed under Bundled or Frozen in setup.md"
+  done
+fi
 
 # 6. Safety sentinels: v1 safety rules must stay in SKILL.md
 SENTINELS=(

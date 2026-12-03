@@ -1,7 +1,7 @@
 # PRD: <name>
 
 Version: <0.1> · Date: <YYYY-MM-DD> · Gate: G1 pending / approved on <date>
-Idea brief: <link>
+Playbook: PLAYBOOK.md · Short version: ESSENTIALS.md
 
 ## Problem and goal
 <2-3 lines. What changes for the user when this works.>

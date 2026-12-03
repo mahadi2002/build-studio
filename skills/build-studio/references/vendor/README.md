@@ -1,6 +1,6 @@
 # Bundled craft guides
 
-Full, unchanged copies of trusted third-party skills (MIT; see [LICENSES.md](LICENSES.md)). They carry the depth that build-studio's own rules only summarise, so the results are the same whether or not those skills are installed. Load a guide only when its row applies, and read only the sections the step needs.
+Full, unchanged copies of trusted third-party skills (MIT or Apache-2.0; see [LICENSES.md](LICENSES.md); sources and pins in [setup.md](../setup.md), refreshed by a weekly check). They carry the depth that build-studio's own rules only summarise, so the results are the same whether or not those skills are installed. Load a guide only when its row applies, and read only the sections the step needs.
 
 ## When to load which
 
@@ -19,6 +19,7 @@ Full, unchanged copies of trusted third-party skills (MIT; see [LICENSES.md](LIC
 | Audit and plan motion across a codebase | [improve-animations/improve-animations.md](improve-animations/improve-animations.md) (+ [AUDIT.md](improve-animations/AUDIT.md), [PLAN-TEMPLATE.md](improve-animations/PLAN-TEMPLATE.md)) | Read-only: plans, no edits |
 | Find places that should animate (and reject the rest) | [find-animation-opportunities/find-animation-opportunities.md](find-animation-opportunities/find-animation-opportunities.md) | Read-only |
 | A button or form does nothing or ends in the wrong state; after a refactor of a shared store | [click-path-audit/click-path-audit.md](click-path-audit/click-path-audit.md) | Its superpowers references mean SKILL.md 6.1 and 6.2; its agent split is an example only (rule 1.9 decides) |
+| Which hooks, MCP servers, subagents or plugins a repo should get | [claude-automation-recommender/claude-automation-recommender.md](claude-automation-recommender/claude-automation-recommender.md) | After G2 on a new repo; read-only. Rule 1.9 overrides its model advice; an existing memory MCP replaces its Memory MCP; a keyed MCP is G3; no blanket allow for Edit, Write or git; nothing unpinned |
 | Name a motion effect someone describes vaguely | [animation-vocabulary/animation-vocabulary.md](animation-vocabulary/animation-vocabulary.md) | |
 
 ## How to read them inside build-studio

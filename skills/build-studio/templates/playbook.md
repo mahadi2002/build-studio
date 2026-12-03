@@ -31,7 +31,7 @@ Decisions: <date, decision, reason, who decided> (link ADRs here).
 - Weak points and risks: <risk, and how it is handled or tested>
 
 ## Plan
-Links: PRD, architecture, ADRs, test plan. Stages, each ending in something demoable:
+Links: PRD.md, ARCHITECTURE.md, ESSENTIALS.md, ADRs, test plan. Stages, each ending in something demoable:
 1. <stage>: <deliverable> · check: <command>
 
 ## Task split

@@ -2,6 +2,15 @@
 
 All notable changes to this skill. Versions follow [SemVer](https://semver.org/); the version in `.claude-plugin/plugin.json` matches the newest entry here.
 
+## [4.4.0] - 2026-12-03
+### Added
+- Step 3.0 **Playbook**: every project starts with `PLAYBOOK.md` (new `templates/playbook.md`), built with the owner through a detailed interview: goal, users, interview record, decisions, scope, plan, task split by agent and model, deploy and rollback, progress and change log. It is approved at G1 and updated, with a dated change-log line, whenever scope, design, stack or plan changes.
+### Changed
+- Rule 1.9 is now **Models and agents**: plan, interview, research and review on Opus 5.5; research runs in an Opus agent; build tasks run in parallel Haiku 5.5 agents, with HIGH-risk work (auth, payments, uploads, queries built from input) on Sonnet 5.5. Opus reviews every result and sends fixes back, and takes a task over after two failed fixes. One-file fixes skip agents.
+- The playbook replaces the idea brief (3.1 output) and PROGRESS.md (section 9, project-lead role).
+### Removed
+- `templates/idea-brief.md` (merged into the playbook).
+
 ## [4.3.0] - 2026-11-27
 ### Added
 - Bundled craft guides in `references/vendor/`: full, unchanged copies of ponytail (all six skills), design-taste-frontend, emil-design-eng, apple-design, animate, review-animations, improve-animations, find-animation-opportunities and animation-vocabulary (18 files, MIT, credited in `references/vendor/LICENSES.md`). An index says when to load each and how they rank against build-studio's own rules.

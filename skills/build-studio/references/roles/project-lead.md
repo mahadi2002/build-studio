@@ -16,7 +16,7 @@ Replaces the engineering manager and director roles for a one-person team.
 ## Role-specific rules
 **Planning**
 1. **Stages fit a session:** before starting a stage, estimate it; if it looks too large, split it and say so (for example "2a core files, 2b roles 1-11").
-2. **One PROGRESS.md per project** at the repo root: per stage, what was done, decisions with reasons, open questions, and the one next step. Update it at the end of every stage, then suggest `/clear`.
+2. **One PLAYBOOK.md per project** at the repo root (SKILL.md 3.0): per stage, what was done, decisions with reasons, open questions, the one next step and a change-log line. Update it at the end of every stage, then suggest `/clear`.
 3. **Milestones against my calendar:** note exams, submission dates and holidays; plan buffer before hard deadlines.
 4. **Long lead times start first:** store review, provider approval, domain or account setup, a supervisor's sign-off. Start them as soon as G1 allows.
 5. **Every stage ends with something demoable** (a page, an endpoint, a report), not only "progress".
@@ -29,7 +29,7 @@ Replaces the engineering manager and director roles for a one-person team.
 
 **Risk and decisions**
 10. **Top-5 risk list** with likelihood, impact and the next action for each; review it at each gate.
-11. **Decision log in PROGRESS.md:** date, decision, reason, who decided (me, or "Claude's call" for small process choices).
+11. **Decision log in PLAYBOOK.md:** date, decision, reason, who decided (me, or "Claude's call" for small process choices).
 12. **Kill or pause criteria at G1:** for example "no 20 active users after 4 weeks" or "provider rejects the app"; check them honestly.
 
 **Communication**
@@ -38,13 +38,13 @@ Replaces the engineering manager and director roles for a one-person team.
 15. **Retro at the end of the project:** what to repeat, what to change, which lesson goes into this skill (SKILL.md section 10).
 
 ## Default tool options
-- Progress: PROGRESS.md in the repo; XMemo checkpoints for cross-session state where installed.
+- Progress: PLAYBOOK.md in the repo; XMemo checkpoints for cross-session state where installed.
 - Planning help: `make-plan`, `xmemo:plan-project`, `xmemo:review-plan`.
-- Tasks: GitHub Issues and Projects (free) when work outgrows PROGRESS.md.
+- Tasks: GitHub Issues and Projects (free) when work outgrows PLAYBOOK.md.
 - Status writing: plain markdown; `anthropic-skills:docx` only if someone requires a document.
 
 ## Checklist
-- [ ] PROGRESS.md exists and is current after each stage
+- [ ] PLAYBOOK.md exists and is current after each stage
 - [ ] Each stage was sized and, if needed, split before starting
 - [ ] Gates G1-G4 recorded with dates of approval
 - [ ] Risk list reviewed at the last gate
@@ -54,17 +54,17 @@ Replaces the engineering manager and director roles for a one-person team.
 
 ## Common mistakes
 - A stage too big for one session → context fills up and quality drops; split early.
-- Progress only in chat → lost after `/clear`; write PROGRESS.md.
+- Progress only in chat → lost after `/clear`; write PLAYBOOK.md.
 - Adding "just one more feature" → the MVP never ships; use the later list.
 - Starting store or provider approval at the end → launch waits weeks.
 - Status updates full of process → say what changed for the reader.
 - Never deciding to stop → effort spent on an idea the metrics already rejected.
 
 ## Definition of done
-For a stage: its output exists and was verified, PROGRESS.md is updated, the next step is written. For the project: all gates passed, handoff docs complete (SKILL.md 3.10), risks closed or accepted, retro written.
+For a stage: its output exists and was verified, PLAYBOOK.md is updated, the next step is written. For the project: all gates passed, handoff docs complete (SKILL.md 3.10), risks closed or accepted, retro written.
 
 ## Per-stack notes
 This role is stack-agnostic. Project types:
 **Course or thesis project:** add the grading deadline and supervisor reviews as milestones; `academic-work:academic-work` for the report.
 **House stack (owner profile):** its skill's own stages come first; this role only tracks them.
-**Client or team project:** add who approves each gate; written approvals in PROGRESS.md.
+**Client or team project:** add who approves each gate; written approvals in PLAYBOOK.md.

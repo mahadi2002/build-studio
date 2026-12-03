@@ -31,12 +31,14 @@ tier: 1 | sources: v1 s4/s5/s11, vercel-labs react-best-practices, anthropics fr
 12. **Server state in a cache library**, not copied into global state. URL holds filters, tabs and pagination so links and Back work.
 13. **Forms:** labels on every field, client validation with the same schema as the server, disable submit while pending, keep input on error, show the server's field errors next to the fields.
 14. **Storage:** version and keep small anything in localStorage; wrap reads in try/catch; never store tokens there (SKILL.md 6.4).
-15. **Modern platform features** (dialog, popover, view transitions, container queries, autofill): check `modern-web-guidance:modern-web-guidance` before writing them.
+15. **Failure states:** a failed request clears the stale data it would have replaced; an optimistic update keeps the previous state and restores it on failure. A button or form that ends in the wrong state gets [click-path-audit](../vendor/click-path-audit/click-path-audit.md).
+16. **Small leaks:** `target="_blank"` gets `rel="noopener noreferrer"`; every server action validates input and checks auth like a route; production ships no public source maps.
+17. **Modern platform features** (dialog, popover, view transitions, container queries, autofill): check `modern-web-guidance:modern-web-guidance` before writing them.
 
 **Copy**
-16. Buttons start with a verb and name the outcome ("Save changes"). The same action keeps its name through the flow ("Publish" → "Published").
-17. Errors say what happened and how to fix it, no blame. Empty states say what this is and how to start. Confirm dialogs name the action and the consequence ("Delete 3 routines? This can't be undone." / "Delete routines" / "Keep").
-18. Name things the way users do, not the way the system is built. Sentence case.
+18. Buttons start with a verb and name the outcome ("Save changes"). The same action keeps its name through the flow ("Publish" → "Published").
+19. Errors say what happened and how to fix it, no blame. Empty states say what this is and how to start. Confirm dialogs name the action and the consequence ("Delete 3 routines? This can't be undone." / "Delete routines" / "Keep").
+20. Name things the way users do, not the way the system is built. Sentence case.
 
 ## Default tool options
 - Framework: React + Vite (SPA, dashboards); Next.js or Astro (SEO-heavy public pages); SvelteKit or Vue + Vite when the project or my familiarity says so. Chosen at G2.
@@ -59,7 +61,7 @@ tier: 1 | sources: v1 s4/s5/s11, vercel-labs react-best-practices, anthropics fr
 - [ ] Keyboard-only run of the main flow passes; focus is always visible
 - [ ] No console errors or warnings on the main pages
 - [ ] Bundle report checked; no route over the budget in the web-perf-a11y role
-- [ ] Copy reviewed against rules 16-18
+- [ ] Copy reviewed against rules 18-20
 
 ## Common mistakes
 - Styling before the token plan → the page drifts to template defaults.

@@ -18,6 +18,7 @@ Full, unchanged copies of trusted third-party skills (MIT; see [LICENSES.md](LIC
 | Review motion code or a diff with animation | [review-animations/review-animations.md](review-animations/review-animations.md) (+ [review-animations/STANDARDS.md](review-animations/STANDARDS.md)) | |
 | Audit and plan motion across a codebase | [improve-animations/improve-animations.md](improve-animations/improve-animations.md) (+ [AUDIT.md](improve-animations/AUDIT.md), [PLAN-TEMPLATE.md](improve-animations/PLAN-TEMPLATE.md)) | Read-only: plans, no edits |
 | Find places that should animate (and reject the rest) | [find-animation-opportunities/find-animation-opportunities.md](find-animation-opportunities/find-animation-opportunities.md) | Read-only |
+| A button or form does nothing or ends in the wrong state; after a refactor of a shared store | [click-path-audit/click-path-audit.md](click-path-audit/click-path-audit.md) | Its superpowers references mean SKILL.md 6.1 and 6.2; its agent split is an example only (rule 1.9 decides) |
 | Name a motion effect someone describes vaguely | [animation-vocabulary/animation-vocabulary.md](animation-vocabulary/animation-vocabulary.md) | |
 
 ## How to read them inside build-studio

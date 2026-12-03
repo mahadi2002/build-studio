@@ -2,6 +2,18 @@
 
 All notable changes to this skill. Versions follow [SemVer](https://semver.org/); the version in `.claude-plugin/plugin.json` matches the newest entry here.
 
+## [4.8.0] - 2026-12-03
+Ideas from affaan-m/ECC (MIT, v2.2.3); the ECC plugin itself is not recommended (its default hooks block first edits, reformat files at stop and log every tool call).
+### Added
+- Bundled `click-path-audit` (unchanged, MIT): traces each button's handler through shared state to find calls that undo each other. Indexed in the vendor README; the frontend role points to it.
+- Rule 1.9: the author never approves its own code; when Opus writes or takes over a task, a fresh Opus agent reviews it.
+- Skill gap check: before proposing an install, scan for hidden Unicode, HTML comments and outbound or config-changing commands, list its hooks and what they write outside the project; an unpinned MCP or npx package blocks the install.
+- qa-sdet rule 13: two paths of one endpoint (mock vs real, cache vs fresh) return the same fields, tested once.
+- frontend rules 15-16: failed requests clear stale data and optimistic updates roll back; `rel="noopener noreferrer"` on new-tab links, server actions validated and auth-checked, no public source maps.
+### Changed
+- Code review (6.3) correctness check now names silent failures (empty `catch`, `.catch(() => [])`, defaults that hide an error).
+- frontend copy rules renumbered 18-20.
+
 ## [4.7.0] - 2026-12-03
 ### Added
 - Playwright Test Agents (microsoft/playwright, Apache-2.0) in the qa-sdet role and the routes: set up per project with `npx playwright init-agents --loop=claude`. The planner writes a test plan from the PRD and a seed test, the generator writes the tests, and the healer may fix selectors, waits and test data but never an assertion; a test that fails because the app is wrong is a bug report.

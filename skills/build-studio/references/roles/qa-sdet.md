@@ -25,7 +25,8 @@ tier: 1 | sources: v1 s7, obra/superpowers test-driven-development, anthropics w
 10. **Property-based tests** for parsers, validators, money and date math: generate many inputs and check invariants (round-trip, ordering, totals).
 11. **Mutation testing** once on core business logic to see whether the tests catch changes (uncertain value for small apps; optional).
 12. **Accessibility checks inside end-to-end tests** (axe on each main page) so regressions fail CI.
-13. **Bug reports and fixes** follow SKILL.md 6.1; the test that reproduces the bug is written before the fix and stays.
+13. **Two paths, one shape:** when an endpoint has two paths (mock or sandbox vs real, cache vs fresh), one test asserts both return the same fields; a field added to a response is checked against the query's select list.
+14. **Bug reports and fixes** follow SKILL.md 6.1; the test that reproduces the bug is written before the fix and stays.
 
 ## Default tool options
 - Python: pytest + httpx `AsyncClient` for FastAPI; `pytest-asyncio`; Hypothesis for property tests; factory_boy.

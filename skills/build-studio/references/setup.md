@@ -30,6 +30,7 @@ Claude Code plugins: `claude plugin marketplace add <marketplace repo>`, then `c
 | `engineering` | knowledge-work-plugins | anthropics/knowledge-work-plugins | Apache-2.0 | its MCP connectors (Slack, Linear and others) stay off until signed in |
 | `modern-web-guidance` | claude-plugins-official | anthropics/claude-plugins-official | Apache-2.0 | |
 | `cloudflare` | claude-plugins-official | anthropics/claude-plugins-official | Apache-2.0 | its MCP needs a Cloudflare sign-in |
+| `context7` | claude-plugins-official | anthropics/claude-plugins-official | MIT (upstream) | hosted MCP (mcp.context7.com), runs without a key; a key means an account (G3); sends the library name and the query text |
 
 ## Built in
 
@@ -77,6 +78,8 @@ Each is offered only when its row in section 8 applies, with its own yes (sectio
 | `auth0` | only for projects that use Auth0 |
 | `brightdata-plugin` | paid scraping service |
 | `academic-work` | the owner's private plugin |
+| `vibe-wise` | learning mode (you design, Claude explains and writes); install with `/plugin install vibe-wise@anthropic-plugin-directory` when you want it; its session hook needs Python 3 |
+| superpowers, gstack, code-simplifier and code-review plugins | rejected: session hooks that override this skill's routing, global settings edits, unpinned clones, reviewers pinned to other models, or duplicates of build-studio's own rules |
 | `xmemo`, `linkedin-skills` | optional plugins from the owner's own setup, used only when already installed |
 | Astryx, Playwright Test Agents, 21st.dev, headroom-ai | per project, added to that project only |
 | claude-mem, headroom proxy or hooks, OmniRoute, ECC hooks | rejected: they log tool calls, write memory without a yes, or reroute Claude's own model calls |

@@ -2,6 +2,14 @@
 
 All notable changes to this skill. Versions follow [SemVer](https://semver.org/); the version in `.claude-plugin/plugin.json` matches the newest entry here.
 
+## [4.10.0] - 2026-12-03
+### Added
+- Context7 (claude-plugins-official, MIT upstream) in the first-run plugin list and as the route for current library docs (rules 1.6, 4.4). Queries name the library and a generic question only, never code, keys or project names. The skill gap check now counts a hosted MCP listed in setup.md as pinned by its marketplace commit.
+- 3.8: when all tasks pass, the built-in /simplify runs once on the branch diff, then one whole-branch /code-review at medium (high when a task is HIGH risk). Never ultra (billed), max only on request, never `--fix`: findings are triaged first. 6.3 names it as the whole-branch pass.
+- vibe-wise (Anthropic plugin directory, MIT) as an on-request route for a learning mode; not auto-installed because its session hook needs Python 3.
+### Rejected
+- superpowers as an install (its session hook overrides this skill's routing; its content is already paraphrased here), gstack (unpinned clone, writes hooks into global settings, downloads a browser, pays other model APIs), the code-simplifier and code-review plugins (duplicates; reviewers pinned to other models).
+
 ## [4.9.0] - 2026-12-03
 ### Added
 - **First run** (SKILL.md, after the owner profile): `references/setup.md` lists every skill and plugin the routes use, pinned to a full commit, with license and any paid key. On first use it is shown once; one yes installs it all for Claude Code and Codex through `scripts/setup.sh` / `setup.ps1` (`npx skills@1.10.0 add <repo>@<sha>`, telemetry off; plugins through `claude plugin`, or the `/plugin` commands to type). The answer is saved in `~/.claude/build-studio/setup.json` and asked again only when the list changes. Paid, hook-registering, unlicensed or private routes are listed under "Never installed automatically".

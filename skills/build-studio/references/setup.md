@@ -30,7 +30,6 @@ Claude Code plugins: `claude plugin marketplace add <marketplace repo>`, then `c
 | `engineering` | knowledge-work-plugins | anthropics/knowledge-work-plugins | Apache-2.0 | its MCP connectors (Slack, Linear and others) stay off until signed in |
 | `modern-web-guidance` | claude-plugins-official | anthropics/claude-plugins-official | Apache-2.0 | |
 | `cloudflare` | claude-plugins-official | anthropics/claude-plugins-official | Apache-2.0 | its MCP needs a Cloudflare sign-in |
-| `context7` | claude-plugins-official | anthropics/claude-plugins-official | MIT (upstream) | hosted MCP (mcp.context7.com), runs without a key; a key means an account (G3); sends the library name and the query text |
 
 ## Built in
 
@@ -81,6 +80,7 @@ Each is offered only when its row in section 8 applies, with its own yes (sectio
 | `archify` | on request only (tt-a1i/archify @3dccf81688933b5a019b2487c806ccf2c54e840b, Apache-2.0 or MIT; `-s archify`, not `archify-pr`): runs Node and headless Chrome on every use and a background update check to tt-a1i.github.io (set ARCHIFY_UPDATE_CHECK_DISABLED=1 and ARCHIFY_UPDATE_NOTICE_DISABLED=1 first); its default mode offers explainer pages, and its update notice points to remote instructions to ignore |
 | `vibe-wise` | learning mode (you design, Claude explains and writes); install with `/plugin install vibe-wise@anthropic-plugin-directory` when you want it; its session hook needs Python 3 |
 | superpowers, gstack, code-simplifier and code-review plugins | rejected: session hooks that override this skill's routing, global settings edits, unpinned clones, reviewers pinned to other models, or duplicates of build-studio's own rules |
+| `context7` | its hosted MCP (mcp.context7.com) refuses requests without a sign-in, and both the claude.ai Context7 connector and the context7 plugin sign in to it, so either needs a Context7 account (G3). Once signed in, use whichever copy is connected; to add the plugin, with a yes, `claude plugin install context7@claude-plugins-official`. Sends the library name and the query text |
 | `xmemo`, `linkedin-skills` | optional plugins from the owner's own setup, used only when already installed |
 | Astryx, Playwright Test Agents, 21st.dev, headroom-ai | per project, added to that project only |
 | claude-mem, headroom proxy or hooks, OmniRoute, ECC hooks | rejected: they log tool calls, write memory without a yes, or reroute Claude's own model calls |

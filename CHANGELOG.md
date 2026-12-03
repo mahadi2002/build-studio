@@ -2,6 +2,10 @@
 
 All notable changes to this skill. Versions follow [SemVer](https://semver.org/); the version in `.claude-plugin/plugin.json` matches the newest entry here.
 
+## [4.11.3] - 2026-12-03
+### Changed
+- Context7 leaves the first-run plugin list: its hosted MCP now returns 401 without a sign-in, and both the claude.ai connector and the plugin sign in to it, so Context7 needs a Context7 account either way (G3). Once signed in, the route uses whichever copy is connected; the plugin is added only after a yes. The changed list means first-run setup asks once more.
+
 ## [4.11.2] - 2026-12-03
 ### Fixed
 - Setup scripts find the `claude` CLI that the Claude desktop app bundles on Windows when none is on PATH, so plugins install without typing anything.

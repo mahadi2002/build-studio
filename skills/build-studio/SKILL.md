@@ -216,7 +216,7 @@ One template: [`_template.md`](references/roles/_template.md). Global rules live
 | Cloudflare Workers, Pages, DNS | `cloudflare:cloudflare`, `cloudflare:wrangler` | deploys and DNS on my domain |
 | SLOs, tracing | `honeycomb:observability-fundamentals`, `honeycomb:slos-and-triggers` | setting alerts and SLOs |
 | Error tracking, analytics | `vinktar:setup` | adding monitoring to a live app |
-| Current library docs | `context7` | a library, version or config question (rules 1.6, 4.4); the query names the library and a generic question, never code, keys or project names |
+| Current library docs | `context7` | a library, version or config question (rules 1.6, 4.4); needs a Context7 account either way (G3); once signed in, use whichever copy is connected (the claude.ai connector or the plugin); the query names the library and a generic question, never code, keys or project names |
 | Learn a stack while building | `vibe-wise:learn` | only when I ask for learning mode; I design, you explain and write |
 | Explorable diagram (offline HTML) or README SVG | `archify`, on request (setup.md, Never installed automatically) | I ask for an interactive diagram or a repo visual; ARCHITECTURE.md keeps its Mermaid; tell it "explainer: on-demand" and never let it edit CLAUDE.md |
 | Claude API in the app | `claude-api` | any Claude model call |

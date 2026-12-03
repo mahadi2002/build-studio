@@ -216,6 +216,11 @@ One template: [`_template.md`](references/roles/_template.md). Global rules live
 | Claude API in the app | `claude-api` | any Claude model call |
 | MCP server | `anthropic-skills:mcp-builder` | building an MCP server |
 | Shareable React demo | `anthropic-skills:web-artifacts-builder` | standalone tool, needs its bundle scripts |
+| New page, landing, marketing site | `hallmark` | any new public page; `--fast` for prototypes; image comps need a paid key (G3) |
+| Existing screen or dashboard looks AI-made | `unslop` | polish or redesign; audit and direction first, then my OK |
+| React design system | Astryx, per project (add @astryxdesign/core and /cli, run astryx init, then astryx build) | new React 19 app, chosen at G2; never in a non-React stack |
+| One special component | 21st.dev (browse; MCP needs a key, G3) | inspiration; copied code is read in full and its license checked |
+| Interactive line figure | `hairline-create`, `hairline-adopt` | hero or empty state showing the product's own object |
 | Preset theme | `anthropic-skills:theme-factory` | only when I want a ready theme |
 | Figma link to code | `figma:figma-design-to-code` | a Figma URL is given |
 | Auth0 | `auth0:auth0` | only if the project uses Auth0 |

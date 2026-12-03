@@ -2,6 +2,13 @@
 
 All notable changes to this skill. Versions follow [SemVer](https://semver.org/); the version in `.claude-plugin/plugin.json` matches the newest entry here.
 
+## [4.5.0] - 2026-12-03
+### Added
+- Routes for design work (section 8): `hallmark` for new pages, `unslop` for existing screens and dashboards that look generated, Astryx as a per-project React 19 design system chosen at G2, 21st.dev for component ideas (copied code read in full and license-checked; the MCP needs a key, so G3), and `hairline-create` / `hairline-adopt` for interactive line figures of the product's own object.
+- Frontend role: a UI order of choice (the project's own system, then hallmark or unslop, then the bundled guides).
+### Notes
+- Each new skill's scripts were security-read before install: no telemetry, no eval, no shell injection found. Caveats: Hallmark's image comps send prompts to Together AI and need a paid key; its optional lint hook edits Claude settings, so install it per project if at all; render tools load Puppeteer or Playwright, so run them only in your own projects.
+
 ## [4.4.0] - 2026-12-03
 ### Added
 - Step 3.0 **Playbook**: every project starts with `PLAYBOOK.md` (new `templates/playbook.md`), built with the owner through a detailed interview: goal, users, interview record, decisions, scope, plan, task split by agent and model, deploy and rollback, progress and change log. It is approved at G1 and updated, with a dated change-log line, whenever scope, design, stack or plan changes.

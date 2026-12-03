@@ -40,7 +40,8 @@ tier: 1 | sources: v1 s4/s5/s11, vercel-labs react-best-practices, anthropics fr
 
 ## Default tool options
 - Framework: React + Vite (SPA, dashboards); Next.js or Astro (SEO-heavy public pages); SvelteKit or Vue + Vite when the project or my familiarity says so. Chosen at G2.
-- Styling: CSS Modules or Tailwind; component library only if it fits the token plan (`pick-ui-library` for specific widgets).
+- Styling: CSS Modules or Tailwind; component library only if it fits the token plan (`pick-ui-library` for specific widgets). A new React 19 app may take Astryx (Meta's design system, beta) as its system, decided at G2; inside an Astryx project its components and tokens win over hand-written UI.
+- **UI order of choice** (routes in SKILL.md section 8): the project's own system (`design.md`, Astryx) → `hallmark` for a new page → `unslop` for an existing screen or a dashboard that looks generated → the bundled guides when neither is installed. 21st.dev components are ideas, or third-party code read in full and license-checked before copying. A Hairline figure only when it draws the product's own object.
 - Forms and validation: React Hook Form + zod; VeeValidate + zod on Vue; Superforms on SvelteKit.
 - Server state: TanStack Query; SWR for simple cases.
 - UI exploration: `prototype` for several variants; `impeccable` for critique and polish.

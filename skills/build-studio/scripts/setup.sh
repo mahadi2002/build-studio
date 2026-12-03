@@ -44,15 +44,22 @@ while IFS='|' read -r names repo pin _lic agents _; do
 done < <(rows "Install")
 
 echo "## Plugins (Claude Code)"
-if command -v claude >/dev/null; then
-  added=""
+# The claude CLI: on PATH, or the copy the Claude desktop app bundles on Windows.
+CLAUDE_BIN="$(command -v claude || ls -d "${APPDATA:-/nonexistent}"/Claude/claude-code/*/*/claude.exe 2>/dev/null | sort -V | tail -1)"
+if [ -n "$CLAUDE_BIN" ]; then
+  # Skip plugins already installed from any marketplace, including ones synced from claude.ai.
+  # List lines start with a marker symbol (">" or "❯") before the name.
+  have="$("$CLAUDE_BIN" plugin list 2>/dev/null </dev/null | sed -nE 's/^[[:space:]]*[^[:alnum:][:space:]]+[[:space:]]+([^@[:space:]]+)@.*/\1/p')"
+  have="$have $(find "${APPDATA:-/nonexistent}/Claude/rpm" -path '*/.claude-plugin/plugin.json' -print0 2>/dev/null | xargs -0 -r grep -ohE '"name"[[:space:]]*:[[:space:]]*"[^"]+"' 2>/dev/null | sed -E 's/.*"([^"]+)"$/\1/')"
+  mkts="$("$CLAUDE_BIN" plugin marketplace list 2>/dev/null </dev/null | sed -nE 's/^[[:space:]]*[^[:alnum:][:space:]]+[[:space:]]+([^[:space:]]+).*/\1/p')"
   while IFS='|' read -r plugin mkt mrepo _; do
     [ -n "$plugin" ] || continue
-    case " $added " in *" $mkt "*) ;; *) run claude plugin marketplace add "$mrepo"; added="$added $mkt" ;; esac
-    run claude plugin install "$plugin@$mkt"
+    if grep -qwF "$plugin" <<<"$have"; then echo "= $plugin already installed"; continue; fi
+    grep -qxF "$mkt" <<<"$mkts" || { run "$CLAUDE_BIN" plugin marketplace add "$mrepo"; mkts="$mkts"$'\n'"$mkt"; }
+    run "$CLAUDE_BIN" plugin install "$plugin@$mkt" --scope user
   done < <(rows "Plugins")
 else
-  echo "The claude CLI is not on PATH. Type these in Claude Code instead:"
+  echo "No claude CLI found. In Claude Code's message box (not a terminal), type:"
   rows "Plugins" | awk -F'|' '{ if (!seen[$2]++) print "  /plugin marketplace add " $3; print "  /plugin install " $1 "@" $2 }'
 fi
 

@@ -2,6 +2,12 @@
 
 All notable changes to this skill. Versions follow [SemVer](https://semver.org/); the version in `.claude-plugin/plugin.json` matches the newest entry here.
 
+## [4.11.2] - 2026-12-03
+### Fixed
+- Setup scripts find the `claude` CLI that the Claude desktop app bundles on Windows when none is on PATH, so plugins install without typing anything.
+- Plugins already installed from any marketplace, or synced from claude.ai, are skipped instead of installed twice; marketplaces already added are not added again (re-adding one fails).
+- When no `claude` CLI exists, the printed `/plugin` commands now say they go in Claude Code's message box, not a terminal.
+
 ## [4.11.1] - 2026-12-03
 ### Fixed
 - `scripts/setup.sh --yes` installed only the first skill and then reported done: `npx` read the rest of the list from the loop's input. Each command now gets empty input. The PowerShell script was not affected. If an earlier run marked setup as done, delete `~/.claude/build-studio/setup.json` and run it again.

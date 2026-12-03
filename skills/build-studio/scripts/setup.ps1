@@ -69,13 +69,27 @@ foreach ($r in Get-Rows 'Install') {
 
 '## Plugins (Claude Code)'
 $seen = @{}
-if (Get-Command claude -ErrorAction SilentlyContinue) {
+# The claude CLI: on PATH, or the copy the Claude desktop app bundles.
+$ClaudeBin = (Get-Command claude -ErrorAction SilentlyContinue).Source
+if (-not $ClaudeBin) {
+  $ClaudeBin = Get-ChildItem (Join-Path $env:APPDATA 'Claude/claude-code/*/*/claude.exe') -ErrorAction SilentlyContinue |
+    Sort-Object { [version]($_.Directory.Parent.Name) } | Select-Object -Last 1 -ExpandProperty FullName
+}
+if ($ClaudeBin) {
+  # Skip plugins already installed from any marketplace, including ones synced from claude.ai.
+  # List lines start with a marker symbol (">" or a Unicode arrow) before the name.
+  [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+  $have = @(& $ClaudeBin plugin list 2>$null | ForEach-Object { if ($_ -match '^\s*\S+\s+([^@\s]+)@\S+\s*$') { $Matches[1] } })
+  $have += @(Get-ChildItem (Join-Path $env:APPDATA 'Claude/rpm') -Recurse -Filter plugin.json -ErrorAction SilentlyContinue |
+    Where-Object { $_.Directory.Name -eq '.claude-plugin' } | ForEach-Object { (Get-Content -Raw $_.FullName | ConvertFrom-Json).name })
+  $mkts = @(& $ClaudeBin plugin marketplace list 2>$null | ForEach-Object { if ($_ -match '^\s*\S+\s+(\S+)\s*$') { $Matches[1] } })
   foreach ($r in Get-Rows 'Plugins') {
-    if (-not $seen[$r[1]]) { Invoke-Step @('claude', 'plugin', 'marketplace', 'add', $r[2]); $seen[$r[1]] = $true }
-    Invoke-Step @('claude', 'plugin', 'install', "$($r[0])@$($r[1])")
+    if ($have -contains $r[0]) { "= $($r[0]) already installed"; continue }
+    if (($mkts -notcontains $r[1]) -and -not $seen[$r[1]]) { Invoke-Step @($ClaudeBin, 'plugin', 'marketplace', 'add', $r[2]); $seen[$r[1]] = $true }
+    Invoke-Step @($ClaudeBin, 'plugin', 'install', "$($r[0])@$($r[1])", '--scope', 'user')
   }
 } else {
-  'The claude CLI is not on PATH. Type these in Claude Code instead:'
+  'No claude CLI found. In Claude Code''s message box (not a terminal), type:'
   foreach ($r in Get-Rows 'Plugins') {
     if (-not $seen[$r[1]]) { "  /plugin marketplace add $($r[2])"; $seen[$r[1]] = $true }
     "  /plugin install $($r[0])@$($r[1])"

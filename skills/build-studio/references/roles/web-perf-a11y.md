@@ -43,6 +43,8 @@ tier: 1 | sources: v1 s10, addyosmani/web-quality-skills, WCAG 2.2 | updated: 20
 **SEO basics (public pages)**
 20. Unique `<title>` (about 50-60 characters) and meta description per page; canonical URL; `robots.txt` that doesn't block CSS/JS; XML sitemap; Open Graph tags; JSON-LD where it fits; important content rendered in HTML (prerender or SSR for SPA landing pages). Block AI crawlers only by deliberate choice, per bot.
 
+**Speed:** the full checklist, with when each item applies, is [performance.md](../performance.md).
+
 ## Default tool options
 - Lab: Lighthouse in Chrome DevTools, PageSpeed Insights, WebPageTest; `cloudflare:web-perf` for Cloudflare-hosted sites.
 - Field: CrUX via PageSpeed Insights; the `web-vitals` library to the analytics tool.

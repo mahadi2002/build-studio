@@ -27,6 +27,8 @@ tier: 1 | sources: v1 s5, addyosmani api-and-interface-design (listing), OWASP A
 12. **Async stays async:** no blocking calls (sync DB driver, `time.sleep`, CPU-heavy work) inside async handlers.
 13. **Health endpoint** checks the database and critical dependencies and returns quickly; no secrets in its output.
 
+**Speed:** the full checklist, with when each item applies, is [performance.md](../performance.md).
+
 ## Default tool options
 - Python: FastAPI + Pydantic (APIs, AI features); Django when an admin panel and ORM save real time.
 - Node: Express or Fastify + zod; Hono on Cloudflare Workers.

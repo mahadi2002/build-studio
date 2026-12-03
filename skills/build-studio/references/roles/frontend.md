@@ -40,6 +40,8 @@ tier: 1 | sources: v1 s4/s5/s11, vercel-labs react-best-practices, anthropics fr
 19. Errors say what happened and how to fix it, no blame. Empty states say what this is and how to start. Confirm dialogs name the action and the consequence ("Delete 3 routines? This can't be undone." / "Delete routines" / "Keep").
 20. Name things the way users do, not the way the system is built. Sentence case.
 
+**Speed:** the full checklist, with when each item applies, is [performance.md](../performance.md).
+
 ## Default tool options
 - Framework: React + Vite (SPA, dashboards); Next.js or Astro (SEO-heavy public pages); SvelteKit or Vue + Vite when the project or my familiarity says so. Chosen at G2.
 - Styling: CSS Modules or Tailwind; component library only if it fits the token plan (`pick-ui-library` for specific widgets). A new React 19 app may take Astryx (Meta's design system, beta) as its system, decided at G2; inside an Astryx project its components and tokens win over hand-written UI.

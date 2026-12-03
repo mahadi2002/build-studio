@@ -2,6 +2,11 @@
 
 All notable changes to this skill. Versions follow [SemVer](https://semver.org/); the version in `.claude-plugin/plugin.json` matches the newest entry here.
 
+## [4.12.0] - 2026-12-04
+### Added
+- `references/performance.md`: a 32-item speed checklist so built apps don't feel slow. Tier A applies to every app: skeleton screens, request deduplication, debounced search, pagination, WebP/AVIF and lazy images, Brotli/gzip, browser caching, CDN, timeouts, parallel requests, selected columns, N+1, indexes, pooling, code splitting, late third-party scripts, self-hosted fonts, re-renders, unused dependencies, slow-phone tests and real-user metrics. Tier B items each name the measured need that justifies them: optimistic UI, streamed AI answers, job queues, virtualized lists, SSR/SSG, Redis caching, region placement, OpenTelemetry tracing, load balancing and a CI speed budget. Free defaults throughout.
+- The plan (3.6) gets a "Speed" line choosing the Tier B items, verify (3.8) adds a slow-phone pass, and review (6.3) cites checklist items. The frontend, backend, web-perf-a11y and database roles link to it.
+
 ## [4.11.3] - 2026-12-03
 ### Changed
 - Context7 leaves the first-run plugin list: its hosted MCP now returns 401 without a sign-in, and both the claude.ai connector and the plugin sign in to it, so Context7 needs a Context7 account either way (G3). Once signed in, the route uses whichever copy is connected; the plugin is added only after a yes. The changed list means first-run setup asks once more.

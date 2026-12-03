@@ -37,6 +37,8 @@ tier: 1 | sources: v1 s5, PostgreSQL/MySQL/MongoDB docs (knowledge), Supabase RL
 17. **Serverless connection limits:** use the provider's pooler URL (Supabase pooler, Neon pooled connection) and reuse one client per process.
 18. **Row-level security** on every table reachable from a public key (Supabase), with tests as anonymous, as the owner and as another user.
 
+**Speed:** the full checklist, with when each item applies, is [performance.md](../performance.md).
+
 ## Default tool options
 - Relational: PostgreSQL (Supabase or Neon free tiers), MySQL/MariaDB (shared cPanel hosting), SQLite or Cloudflare D1 for small single-writer apps.
 - Documents: MongoDB Atlas free tier when the data is truly document-shaped.

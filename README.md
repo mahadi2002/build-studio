@@ -1,5 +1,8 @@
 # Build Studio
 
+
+<img src="https://raw.githubusercontent.com/mahadi2002/mahadi2002/main/assets/diagrams/build-studio.svg" width="100%" alt="build-studio: idea → validation gates → stack + 51 role guides → deployed and documented"/>
+
 A Claude skill that takes an idea to a deployed, documented product for a one-person team. It walks the whole lifecycle (intake, idea brief, PRD, architecture, stack choice, plan, test-first build, verify, deploy, handoff, improve) and stops only at four approval gates. Free tiers by default.
 
 - **One playbook** (`SKILL.md`, under 300 lines): lifecycle, gates, global engineering and security rules, role index, routes to other skills.

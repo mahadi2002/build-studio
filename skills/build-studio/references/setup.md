@@ -10,16 +10,16 @@ Plain skills, one `npx skills add <repo>@<pin> -s <skills> -g -y` per row, into 
 
 | Skills | Repo | Pin | License | Agents | Notes |
 |---|---|---|---|---|---|
-| `security-reviewer` | jeffallan/claude-skills | 111c923e6f2dd4ce293265af55662f1c36deb823 | MIT | both | |
+| `security-reviewer` | jeffallan/claude-skills | a18b83dc75227e1900e1cdd450d5834dd6cf7e9f | MIT | both | |
 | `ship-gate`, `a11y-audit` | alirezarezvani/claude-skills | 40b19f35dbeb989f87fae219f700cbc7af635a61 | MIT | both | |
-| `php-best-practices` | asyrafhussin/agent-skills | 55c959869535155ec62ea80f367ce2b54ca1335a | MIT | both | |
+| `php-best-practices` | asyrafhussin/agent-skills | ae1c999dcd7415d03ca42e49b068c2353ff4dc57 | MIT | both | |
 | `hallmark` | Nutlope/hallmark | 04977e15f3dfd6ee4b74c887dac3eb52665d6c92 | MIT | both | image comps need a paid Together AI key (G3); skip its lint hook |
-| `unslop` | heydamir/unslop | 620163eedb3529d9cd23a3994ed8d287d06f760d | CC-BY-4.0 | both | credit the author if text is reused |
+| `unslop` | heydamir/unslop | 8091f22aaf303843caf45528541f746b4767e3de | CC-BY-4.0 | both | credit the author if text is reused |
 | `hairline-create`, `hairline-adopt` | lucasmarkes/hairline | 034f4bf9902c6adcf3cf39d82f85e6010cb4e094 | MIT | both | |
 | `pick-ui-library`, `prototype` | emilkowalski/skills | f2a50de0df80919bea4a498af1c7d2b38bce5ebf | MIT | both | the rest of this repo is bundled |
-| `impeccable` | pbakaus/impeccable | 85c3eeb74b44bf31aa9a3e88f29d92eb166b41c1 | Apache-2.0 | both | its live mode drives a browser; own projects only |
+| `impeccable` | pbakaus/impeccable | d94baf8aebc4a470f0e81cddcb0795d7bf4b76a8 | Apache-2.0 | both | its live mode drives a browser; own projects only |
 | `deprecation-and-migration` | addyosmani/agent-skills | 57d90c8b288b6d87787e6451f24af6e095ef4488 | MIT | both | only this skill: the repo's others repeat build-studio's rules |
-| `find-skills` | vercel-labs/skills | 48b26c69ffee94fe2208b77230204f5200d76a80 | MIT | codex | built into Claude sessions |
+| `find-skills` | vercel-labs/skills | fc1cc73bceaeba2ffa1d1d8f8a0096663f504c6b | MIT | codex | built into Claude sessions |
 
 ## Plugins
 
@@ -55,7 +55,7 @@ Copies in `references/vendor/`, refreshed by the weekly check: the upstream fold
 | find-animation-opportunities | emilkowalski/skills | f2a50de0df80919bea4a498af1c7d2b38bce5ebf | skills/find-animation-opportunities | MIT |
 | animation-vocabulary | emilkowalski/skills | f2a50de0df80919bea4a498af1c7d2b38bce5ebf | skills/animation-vocabulary | MIT |
 | click-path-audit | affaan-m/ECC | 4adeee6732a12d1540f49a4d50a38ce8c97f9a53 | skills/click-path-audit | MIT |
-| claude-automation-recommender | anthropics/claude-plugins-official | e599fbcef8b361848e833ec5e3f5de10f450dac7 | plugins/claude-code-setup/skills/claude-automation-recommender | Apache-2.0 |
+| claude-automation-recommender | anthropics/claude-plugins-official | 669039194fe272fe458c3c112cb6441b6dcc25a2 | plugins/claude-code-setup/skills/claude-automation-recommender | Apache-2.0 |
 
 ## Frozen
 

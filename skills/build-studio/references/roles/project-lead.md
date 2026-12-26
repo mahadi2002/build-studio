@@ -58,6 +58,7 @@ Replaces the engineering manager and director roles for a one-person team.
 - Adding "just one more feature" → the MVP never ships; use the later list.
 - Starting store or provider approval at the end → launch waits weeks.
 - Status updates full of process → say what changed for the reader.
+- Releasing until the night before a demo → freeze a day ahead and rehearse on the live site ([lessons.md](../lessons.md)).
 - Never deciding to stop → effort spent on an idea the metrics already rejected.
 
 ## Definition of done

@@ -7,7 +7,7 @@ description: "Use for any software idea or build task: shaping an idea into a PR
 
 One playbook for taking an idea to a deployed, documented product as a one-person team. This file holds the lifecycle, the gates, the global rules, the role index and the routes. Role files in `references/roles/` add role rules and per-stack notes. Templates are in `templates/`.
 
-Read only what the current step needs. A CSS fix needs section 1 and the frontend role. A bug needs sections 1 and 6.1. A new product walks section 3 from the start.
+Read only what the current step needs. Before a release, a demo, a clean-up or publishing figures, read the matching section of `references/lessons.md` (real mistakes and how to avoid them). A CSS fix needs section 1 and the frontend role. A bug needs sections 1 and 6.1. A new product walks section 3 from the start.
 
 **Owner profile.** Before the first step, load the owner profile if one exists, using the first of: an installed skill named `build-studio-profile` (a private profile plugin that syncs everywhere), `~/.claude/build-studio/profile.md`, `references/owner-profile.md`, or a "build-studio owner profile" section in my instructions or memory. It holds my live apps, paid hosting, domain, familiar stacks and any house stacks. Its rules add to this file and win where they are stricter. Without a profile, ask for those facts only when a step needs them. Format: `references/owner-profile.example.md`.
 
@@ -66,9 +66,9 @@ Each step names its output. A small task skips steps it doesn't need; say which 
 
 **3.7 Build.** Test first (6.2). Feature branch per change, one logical change per commit (6.5).
 
-**3.8 Verify.** When all tasks pass, in Claude Code run /simplify once on the branch diff and rerun every task's check; then one whole-branch review with /code-review at medium, or high when any task is HIGH risk (6.3). Never ultra (billed), max only if I ask, never `--fix`: its findings are claims, triaged as in rule 1.9 before any change. Then run tests, build, lint, type checks and the security scan on the exact tree you will ship. For UI, use it in a browser: the main flow, one edge case, a screenshot, and the main flow again on a slow phone profile (`references/performance.md` item 21). Report the commands and results (rule 1.5).
+**3.8 Verify.** When all tasks pass, in Claude Code run /simplify once on the branch diff and rerun every task's check; then one whole-branch review with /code-review at medium, or high when any task is HIGH risk (6.3). Never ultra (billed), max only if I ask, never `--fix`: its findings are claims, triaged as in rule 1.9 before any change. Then run tests, build, lint, type checks and the security scan on the exact tree you will ship. For UI, use it in a browser: the main flow, one edge case, a screenshot, and the main flow again on a slow phone profile (`references/performance.md` item 21). A refactor or clean-up also runs old and new code side by side on the same data (API answers, page pictures, permissions, downloads); every difference is a listed fix or a regression. Report the commands and results (rule 1.5).
 
-**3.9 Deploy.** Host from section 5. Before: rollback plan written (previous deployment ID or git tag, and the exact command), rollback triggers decided (login or main action fails, error rate clearly up, blank or very slow pages), env vars set in the host and not in code, migrations tested on a copy right after a backup. Then: preview → smoke test the critical flows on the preview URL → **G4** → production → re-test the main flow → watch errors and latency for about 15 minutes. In place before launch: health check, error tracking, uptime check, backups with one tested restore.
+**3.9 Deploy.** Host from section 5. Before: rollback plan written (previous deployment ID or git tag, and the exact command), rollback triggers decided (login or main action fails, error rate clearly up, blank or very slow pages), env vars set in the host and not in code, migrations tested on a copy right after a backup. The backup covers the running site (its env file, generated keys, uploads, data), not only git, and has been restored once. Then: preview → smoke test the critical flows on the preview URL → **G4** → production → re-test the main flow → watch errors and latency for about 15 minutes. In place before launch: health check, error tracking, uptime check, backups with one tested restore.
 
 **3.10 Handoff.** README (`templates/readme.md`), runbook (`templates/runbook.md`), env var list with `.env.example`, monthly costs, free-tier limits, known limits, CHANGELOG entry. A launch post if the product is public (`templates/launch-post.md`).
 
@@ -148,7 +148,7 @@ Before reporting a finding, trace the data from input to sink; dangerous-looking
 
 - **Git:** a feature branch per change; Conventional Commits (`feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:`, `!` for breaking); no force push unless I ask.
 - **Versions:** SemVer; CHANGELOG updated in the same change.
-- **CI on every push:** lint (formatter, linter, type check) → test → build → security scan (dependency audit, secret scan).
+- **CI on every push:** lint (formatter, linter, type check) → test → build → security scan (dependency audit, secret scan). A job that fails in seconds with no steps never ran: read its annotation (billing, permissions) before touching code.
 - **Config:** 12-factor; env vars only; `.env.example` lists every variable with a fake value.
 - **Dependencies:** pinned, lockfile committed, audited, licenses checked (no copyleft in closed code without my yes).
 - **Observability:** structured logs without secrets or personal data; error tracking; a health endpoint that checks its dependencies.

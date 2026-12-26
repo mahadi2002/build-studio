@@ -53,6 +53,7 @@ tier: 1 | sources: v1 s7, obra/superpowers test-driven-development, anthropics w
 - Inspecting the DOM before the page settles → wait for network idle first.
 - Shared test accounts across tests → order-dependent failures.
 - Writing the test after the fix → it may never have failed; watch it fail first.
+- Blaming the change for a red test → run it alone on the old code too; more in [lessons.md](../lessons.md).
 
 ## Definition of done
 The test plan's commands all pass in CI on the release commit, end-to-end tests pass on the preview, every escaped bug from this cycle has a regression test, and no flaky test is hidden without a task.

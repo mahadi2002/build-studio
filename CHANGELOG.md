@@ -2,6 +2,12 @@
 
 All notable changes to this skill. Versions follow [SemVer](https://semver.org/); the version in `.claude-plugin/plugin.json` matches the newest entry here.
 
+## [4.14.0] - 2026-12-26
+### Added
+- `references/lessons.md`: mistakes from a finished team project on shared hosting, each with its cause and the habit that prevents it: releases, shared hosting, published numbers, testing, demos, and working with me and with agents. SKILL.md and the devops, QA/SDET and project-lead roles link to it.
+### Changed
+- Verify (3.8): a refactor or clean-up is compared with the old code on the same data. Deploy (3.9): the backup covers the running site, not only git, and has been restored once. CI (6.5): a job that fails with no steps never ran, so its annotation comes first.
+
 ## [4.13.0] - 2026-12-04
 ### Added
 - `obscura` route (h4ckf0r0day/obscura v0.2.8, Apache-2.0), on request only: a free headless browser, also an MCP server, for fast fetches of public pages, seed data from sites that allow it, and apps that fetch pages. Always with `--obey-robots`; never the stealth build or `--stealth`, `--allow-private-network` or a non-loopback host. Not for UI checks (its own engine, not Chrome) or signed-in sites. setup.md lists the pin, the checksum step, the MCP command and the security-review findings.
